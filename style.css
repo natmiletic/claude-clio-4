@@ -1,0 +1,336 @@
+/* =============================================
+   CLIO WEBSITES — Vapor Clinic (Preset D)
+   style.css — Custom styles, animations, overrides
+   ============================================= */
+
+/* === NOISE OVERLAY === */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+/* === BASE === */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Sora', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #0A0A14;
+  color: #F0EFF4;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* === NAVBAR === */
+.navbar-transparent {
+  background: transparent;
+  border: 1px solid transparent;
+}
+
+.navbar-scrolled {
+  background: rgba(10, 10, 20, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(240, 239, 244, 0.08);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* === BUTTONS — Magnetic === */
+.btn-magnetic {
+  transition: transform 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              box-shadow 0.25s ease;
+  position: relative;
+}
+
+.btn-magnetic:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 28px rgba(123, 97, 255, 0.35);
+}
+
+.btn-magnetic:active {
+  transform: scale(0.98);
+}
+
+/* Sliding background layers */
+.btn-bg,
+.btn-bg-plasma,
+.btn-bg-dark {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transform: translateY(100%);
+  transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.btn-bg { background: rgba(255, 255, 255, 0.15); }
+.btn-bg-plasma { background: #7B61FF; }
+.btn-bg-dark { background: rgba(240, 239, 244, 0.1); }
+
+.btn-magnetic:hover .btn-bg,
+.btn-magnetic:hover .btn-bg-plasma,
+.btn-magnetic:hover .btn-bg-dark {
+  transform: translateY(0);
+}
+
+/* Plasma outline button hover text color */
+.btn-magnetic:hover .btn-bg-plasma ~ .relative {
+  color: #F0EFF4;
+}
+
+/* === NAV LINKS === */
+.nav-link {
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  display: inline-block;
+}
+.nav-link:hover {
+  transform: translateY(-1px);
+}
+
+/* === MOBILE MENU === */
+.mobile-menu-overlay {
+  transition: opacity 0.35s ease;
+}
+.mobile-menu-overlay.is-open {
+  opacity: 1;
+  pointer-events: all;
+}
+.mobile-link {
+  display: inline-block;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.mobile-link:hover {
+  transform: translateY(-2px);
+}
+
+/* Hamburger → X */
+.hamburger-open .ham-line:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.hamburger-open .ham-line:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.hamburger-open .ham-line:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* === HERO — all elements visible by default === */
+.hero-tag,
+.hero-line-1,
+.hero-line-2,
+.hero-sub,
+.hero-cta {
+  opacity: 1;
+  transform: none;
+}
+
+/* === FEATURE CARDS === */
+.feature-card {
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              box-shadow 0.3s ease,
+              border-color 0.3s ease;
+}
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(123, 97, 255, 0.12);
+  border-color: rgba(123, 97, 255, 0.25);
+}
+
+/* Pipeline node fill animation */
+.pipe-node {
+  transition: fill 0.4s ease;
+}
+.pipe-node.active {
+  fill: #7B61FF;
+}
+
+/* Metric ticker glow pulse */
+@keyframes glow-pulse {
+  0%, 100% { text-shadow: 0 0 8px rgba(123, 97, 255, 0.4); }
+  50% { text-shadow: 0 0 20px rgba(123, 97, 255, 0.8), 0 0 40px rgba(123, 97, 255, 0.3); }
+}
+
+.metric-glow {
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+/* Pulse dot blink */
+@keyframes pulse-blink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
+}
+.pulse-dot {
+  animation: pulse-blink 1.4s ease-in-out infinite;
+}
+
+/* Pulse waveform dashoffset */
+#pulse-path-1 {
+  stroke-dasharray: 800;
+  stroke-dashoffset: 800;
+  animation: draw-wave 3s ease forwards, scroll-wave 6s linear 3s infinite;
+}
+#pulse-path-2 {
+  stroke-dasharray: 800;
+  stroke-dashoffset: 800;
+  animation: draw-wave 3.5s ease 0.5s forwards;
+}
+
+@keyframes draw-wave {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes scroll-wave {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -800; }
+}
+
+/* Status dot pulse */
+@keyframes status-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.5); }
+  50% { box-shadow: 0 0 0 6px rgba(52, 211, 153, 0); }
+}
+.status-dot {
+  animation: status-pulse 2s ease-in-out infinite;
+}
+
+/* === PHILOSOPHY === */
+.philosophy-small,
+.philosophy-large {
+  opacity: 1;
+  transform: none;
+}
+
+/* Word spans for JS animation */
+.philosophy-large .word,
+.philosophy-small .word {
+  display: inline-block;
+}
+
+/* === PROTOCOL CARDS === */
+.scan-grid {
+  background-image:
+    linear-gradient(rgba(123, 97, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(123, 97, 255, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.laser-line {
+  top: 20%;
+  opacity: 0.6;
+  animation: laser-scan 4s ease-in-out infinite;
+}
+
+@keyframes laser-scan {
+  0%   { top: 10%; opacity: 0; }
+  10%  { opacity: 0.7; }
+  90%  { opacity: 0.7; }
+  100% { top: 90%; opacity: 0; }
+}
+
+/* EKG path animation */
+#ekg-path {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  animation: draw-ekg 2s ease forwards, pulse-ekg 4s linear 2s infinite;
+}
+
+@keyframes draw-ekg {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes pulse-ekg {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -600; }
+}
+
+/* Protocol stack — desktop: pin + stack */
+.protocol-stack-desktop {
+  position: relative;
+}
+.protocol-card {
+  position: relative;
+  transform-origin: top center;
+  transition: transform 0.3s ease, filter 0.3s ease, opacity 0.3s ease;
+  margin-bottom: 1.5rem;
+}
+
+/* === PRICING === */
+.pricing-card {
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              box-shadow 0.3s ease;
+}
+.pricing-card:hover {
+  transform: translateY(-4px);
+}
+.pricing-featured:hover {
+  transform: scale(1.07) translateY(-4px);
+}
+
+/* === FOOTER === */
+footer a:hover {
+  transform: translateY(-1px);
+}
+
+/* =============================================
+   RESPONSIVE — Mobile overrides
+   ============================================= */
+
+/* Mobile: hide desktop stack, show vertical flow */
+@media (max-width: 767px) {
+  .hero-line-1 { font-size: 2.75rem !important; }
+  .hero-line-2 { font-size: 3.5rem !important; }
+
+  .philosophy-large span:first-child { font-size: 1.875rem !important; }
+  .philosophy-large span:last-child { font-size: 3.5rem !important; }
+
+  /* Disable sticky stacking on mobile — cards flow naturally */
+  .protocol-stack-desktop .protocol-card {
+    min-height: 80vh !important;
+    position: relative !important;
+    transform: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+    margin-bottom: 2rem;
+  }
+
+  /* Pulse monitor: stack metrics vertically */
+  .pulse-container .flex.justify-between {
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: flex-start;
+  }
+
+  /* Pricing: stack, full-width buttons */
+  .pricing-card .btn-magnetic,
+  .pricing-featured .btn-magnetic {
+    width: 100%;
+  }
+  .pricing-featured {
+    transform: none !important;
+  }
+  .pricing-featured:hover {
+    transform: translateY(-4px) !important;
+  }
+}
+
+/* Tablet */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hero-line-2 { font-size: 5.5rem !important; }
+}
+
+/* === Respect user motion preferences === */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
